@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -31,7 +34,9 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease
-      - uses: actions/upload-artifact@v4
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: Mini-Oyun-Merkezi-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: Mini Oyun Merkezi v1.0.${{ github.run_number }}
+          files: android/app/build/outputs/apk/release/app-release.apk
